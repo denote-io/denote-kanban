@@ -1,6 +1,6 @@
 {
   "name": "@denote/plugin-kanban",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "private": true,
   "description": "Create and edit keyboard-accessible Kanban boards stored as portable Markdown.",
   "license": "MIT",

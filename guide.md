@@ -59,10 +59,19 @@ moving focus back to the title. Relative links such as `[Design](Design.md)`
 appear as note links, and hashtags such as `#planning` appear as tags. Choose a
 note link to open it through Denote's normal safe link handling.
 
-Collapsed cards show at most five wrapped detail lines and display **More…**
-when content continues. Markdown links render in their original position.
-Choosing a link opens it without opening the card editor; click the title or
+**Add card** puts the new card at the top of its column. Closed cards wrap their
+text and use at most three lines for the title, details, and tags together.
+Details that only repeat the title are not shown. Markdown links render in their
+original position. Choosing a link opens it without opening the card editor; click the title or
 another part of the details area to edit the complete Markdown.
+
+Start a title with `[ ]` to give the card a checkbox, or with `[x]` for a done
+card. Other cards have no checkbox.
+
+A column shows five cards by default. When it has more, choose **Show more** to
+see all of them in a scrolling column. Use the collapse button in a column
+header to leave only its vertical title, and choose that title to open the
+column with all its cards. Denote remembers collapsed columns on this device.
 
 Drag a column or card to reorder it or move a card between columns. The grip is
 also the complete keyboard alternative: focus it, press Space, use Left/Right
@@ -92,14 +101,16 @@ Denote changes only the explicit board, column, card, and heading ranges.
 Reordering moves the original marked block byte-for-byte. Markdown outside the
 board and unrecognized Markdown inside a moved card or column remains unchanged.
 Editing a card replaces only that card's title and details.
-Imported cards also have a completion checkbox. Changing it updates only the
-card marker's `completed="true"` or `completed="false"` attribute; moving or
-editing the card preserves its checked state. Cards without that optional
-attribute keep the original checkbox-free presentation.
+Imported cards keep their state in the card marker's `completed="true"` or
+`completed="false"` attribute, which moving or editing the card preserves. Done
+ones are struck through and have no checkbox. A `[ ]` or `[x]` at the start of the
+title takes priority over that attribute, and its checkbox changes only the title.
 
 ## Settings
 
-This plugin has no settings. Legacy Obsidian settings are preserved as source,
+This plugin has no settings of its own. Change how many cards a column shows
+under **Settings → Editor → Files and links → Cards shown per column** in
+Denote. Legacy Obsidian settings are preserved as source,
 not executed or imported as Denote preferences.
 
 ## Disable behavior
