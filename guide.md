@@ -33,8 +33,9 @@ In Denote 0.8.2 or newer, Kanban reads ordinary `.md` and `.markdown`
 files with `kanban-plugin: board` frontmatter without renaming or rewriting
 them. Escaped exports with `\---`, `\##`, `\- \[x]`, and encoded tab indentation
 also open directly. **Legacy Kanban board** is read-only: checked states, note
-links, tags, dates, and multiline card text remain available. Choose card
-details to show the full text without opening an editor.
+links, tags, dates, and multiline card text remain available. Links and tags
+written in a card's title line are listed with the card; the title shows the
+link text. Choose card details to show the full text without opening an editor.
 
 Choose **Migrate to native**, then confirm. Migration converts the open file in
 place, preserving column/card order, checked states, links, and full card text.
