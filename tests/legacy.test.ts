@@ -187,6 +187,21 @@ describe("legacy Kanban boards", () => {
     expect(changed.source).toContain(escapedSource);
   });
 
+  it("lists links written in a card title as card links", () => {
+    const source = [
+      "---",
+      "kanban-plugin: board",
+      "---",
+      "## Planned",
+      "- [ ] Draft [Outline](Outline.md) #writing",
+    ].join("\n");
+    const card = parseKanbanBoard({ path: "Example.md", source }).columns[0].cards[0];
+
+    expect(card.title).toBe("Draft Outline #writing");
+    expect(card.links).toEqual([{ label: "Outline", href: "Outline.md" }]);
+    expect(card.tags).toEqual(["writing"]);
+  });
+
   it("keeps long titles and linked text intact in details after migration", () => {
     const text = `Describe ${"the synthetic example ".repeat(20)}[reference](Docs/Example.md) #sample`;
     const source = ["---", "kanban-plugin: board", "---", "## Planned", `- [ ] ${text}`]
